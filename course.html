@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DSA Course Player</title>
+    <link rel="stylesheet" href="course.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Course lessons">
+        <header class="sidebar-header">
+          <p class="eyebrow">DSA Course</p>
+          <h1>Course Player</h1>
+          <div class="progress-block" aria-label="Overall progress">
+            <div class="progress-row">
+              <span id="overallText">0 / 35 lessons</span>
+              <span id="problemText">0 / 0 problems</span>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <span id="overallMeter"></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="sidebar-tools">
+          <input id="lessonSearch" type="search" placeholder="Search lessons" aria-label="Search lessons">
+          <select id="moduleFilter" aria-label="Filter by module">
+            <option value="all">All modules</option>
+          </select>
+        </div>
+
+        <nav id="lessonList" class="lesson-list"></nav>
+      </aside>
+
+      <section class="lesson-panel" aria-live="polite">
+        <header class="lesson-header">
+          <div>
+            <p id="lessonModule" class="eyebrow"></p>
+            <h2 id="lessonTitle"></h2>
+          </div>
+          <div class="lesson-actions">
+            <button id="prevLesson" type="button">Prev</button>
+            <button id="nextLesson" type="button">Next</button>
+          </div>
+        </header>
+
+        <section class="video-section">
+          <video id="lessonVideo" controls preload="metadata"></video>
+        </section>
+
+        <section class="workflow-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Lesson Work</h3>
+              <button id="markLessonDone" type="button">Mark Done</button>
+            </div>
+            <div id="taskList" class="task-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Files</h3>
+            </div>
+            <div id="fileLinks" class="file-links"></div>
+          </section>
+        </section>
+
+        <section class="panel problems-panel">
+          <div class="panel-heading">
+            <h3>Problems</h3>
+            <button id="resetLesson" type="button">Reset Lesson</button>
+          </div>
+          <div id="problemList" class="problem-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="course.js"></script>
+  </body>
+</html>
