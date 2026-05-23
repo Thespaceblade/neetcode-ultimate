@@ -7,3 +7,7 @@ Paste the official LeetCode starter signature below, then solve it.
 """
 
 
+class Solution:
+    def calPoints(self, operations: list[str]) -> int:
+        raise NotImplementedError
+

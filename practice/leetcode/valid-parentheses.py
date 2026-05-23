@@ -7,3 +7,7 @@ Paste the official LeetCode starter signature below, then solve it.
 """
 
 
+class Solution:
+    def isValid(self, s: str) -> bool:
+        raise NotImplementedError
+

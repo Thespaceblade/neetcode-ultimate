@@ -7,3 +7,7 @@ Paste the official LeetCode starter signature below, then solve it.
 """
 
 
+class Solution:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        raise NotImplementedError
+

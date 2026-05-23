@@ -7,3 +7,7 @@ Paste the official LeetCode starter signature below, then solve it.
 """
 
 
+class Solution:
+    def shuffle(self, nums: list[int], n: int) -> list[int]:
+        raise NotImplementedError
+
