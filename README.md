@@ -10,18 +10,18 @@ Local course-style workspace for going lesson by lesson through the DSA course.
 
 ## Workflow
 1. Watch the lesson video.
-2. Write the implementation from memory in `implementations/python/`.
-3. Solve the linked LeetCode problems in `leetcode/`.
-4. Fill the matching note in `notes/`.
+2. Write the implementation from memory in that lesson's `implementation.py`.
+3. Solve the linked LeetCode problems in `practice/leetcode/`.
+4. Fill the matching lesson `notes.md`.
 5. Mark the items complete in the course player.
 
 ## Current State
 - The course dashboard and study files are rebuilt.
-- The extracted RAR source folder is not currently present in this directory.
-- Put the extracted course folder back next to `dsa-course/`, then run the asset-linking script once it is available.
+- The extracted RAR source folder is not currently present in this directory, so video/reference links are placeholders until the source folder is put back.
+- Put the extracted course folder next to `courses/`, then run `python3 scripts/link_assets_from_source.py`.
 
 ## Files
 - [course.html](course.html) - local course player
-- [leetcode/_index.md](leetcode/_index.md) - all unique problem files
-- `notes/` - lesson note templates
-- `implementations/python/` - lesson implementation files
+- [practice/leetcode/_index.md](practice/leetcode/_index.md) - all unique problem files
+- `lessons/` - module folders, lesson notes, and implementation files
+- `scripts/` - helper scripts for rebuilding templates and linking source assets
