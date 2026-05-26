@@ -10,4 +10,3 @@ Paste the official LeetCode starter signature below, then solve it.
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
         raise NotImplementedError
-

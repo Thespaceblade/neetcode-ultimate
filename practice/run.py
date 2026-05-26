@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 SOLUTIONS = ROOT / "leetcode"
 sys.path.insert(0, str(ROOT))
 
+import helpers
 from test_cases import TESTS
 
 
@@ -34,38 +35,117 @@ def load_module(slug: str):
     return module
 
 
+def _user_class(module, name, fallback):
+    return getattr(module, name, fallback)
+
+
+def _apply_input_transform(arg, transform, module, transformed_args):
+    if transform is None:
+        return arg
+    if isinstance(transform, str):
+        kind = transform
+        params = {}
+    else:
+        kind = transform.get("type")
+        params = transform
+
+    if kind == "linked_list":
+        node_class = _user_class(module, "ListNode", helpers.ListNode)
+        return helpers.list_to_linked(arg, node_class)
+    if kind == "linked_list_array":
+        node_class = _user_class(module, "ListNode", helpers.ListNode)
+        return helpers.lists_to_linked_array(arg, node_class)
+    if kind == "binary_tree":
+        node_class = _user_class(module, "TreeNode", helpers.TreeNode)
+        return helpers.list_to_tree(arg, node_class)
+    if kind == "graph_adj":
+        node_class = _user_class(module, "Node", helpers.GraphNode)
+        return helpers.adj_to_graph(arg, node_class)
+    if kind == "tree_node_by_val":
+        tree_arg_index = params["tree_arg"]
+        tree_root = transformed_args[tree_arg_index]
+        return helpers.find_tree_node_by_val(tree_root, arg)
+    raise PracticeError(f"Unknown input transform: {transform!r}")
+
+
+def _apply_output_transform(result, transform):
+    if transform is None:
+        return result
+    if transform == "linked_list":
+        return helpers.linked_to_list(result)
+    if transform == "binary_tree":
+        return helpers.tree_to_list(result)
+    if transform == "graph_adj":
+        return helpers.graph_to_adj(result)
+    if transform == "tree_node_val":
+        return None if result is None else result.val
+    raise PracticeError(f"Unknown output transform: {transform!r}")
+
+
+def _check_result(check, raw_args, args, result, expected):
+    if check == "prefix_exact":
+        if not isinstance(result, int):
+            return False, f"returned {result!r}"
+        ok = result == len(expected) and args[0][:result] == expected
+        return ok, f"returned {result}, prefix {args[0][:result]}"
+    if check == "prefix_multiset":
+        if not isinstance(result, int):
+            return False, f"returned {result!r}"
+        ok = result == len(expected) and sorted(args[0][:result]) == sorted(expected)
+        return ok, f"returned {result}, prefix {args[0][:result]}"
+    if check == "in_place":
+        return raw_args[0] == expected, f"mutated {raw_args[0]!r}"
+    if check == "unordered":
+        actual = list(result) if result is not None else []
+        return sorted(actual) == sorted(expected), f"returned {result!r}"
+    if check == "unordered_outer":
+        actual = [list(item) for item in (result or [])]
+        return sorted(actual) == sorted(expected), f"returned {result!r}"
+    if check == "unordered_lists":
+        actual = sorted(sorted(item) for item in (result or []))
+        wanted = sorted(sorted(item) for item in (expected or []))
+        return actual == wanted, f"returned {result!r}"
+    return result == expected, f"returned {result!r}"
+
+
 def run_solution_method(slug: str, config: dict) -> tuple[int, int]:
     module = load_module(slug)
     if not hasattr(module, "Solution"):
         raise PracticeError(f"{slug}.py must define class Solution")
 
     solution = module.Solution()
-    method_name = config["method"]
-    if not hasattr(solution, method_name):
-        raise PracticeError(f"class Solution must define {method_name}()")
+    method_names = config.get("methods") or [config["method"]]
+    method_name = next((name for name in method_names if hasattr(solution, name)), None)
+    if method_name is None:
+        raise PracticeError(f"class Solution must define one of: {', '.join(method_names)}")
 
     method = getattr(solution, method_name)
+    input_transforms = config.get("input_transforms")
+    output_transform = config.get("output_transform")
+    check = config.get("check", "equals")
+
     passed = 0
     cases = config["cases"]
     for index, case in enumerate(cases, start=1):
-        args = copy.deepcopy(case["args"])
+        raw_args = copy.deepcopy(case["args"])
         expected = copy.deepcopy(case["expected"])
         try:
+            if input_transforms:
+                transformed_args: list = []
+                for i, arg in enumerate(raw_args):
+                    transform = input_transforms[i] if i < len(input_transforms) else None
+                    transformed_args.append(_apply_input_transform(arg, transform, module, transformed_args))
+                args = transformed_args
+            else:
+                args = raw_args
             result = method(*args)
+            if output_transform:
+                result = _apply_output_transform(result, output_transform)
         except Exception as exc:
             print(f"ERROR {slug} case {index}: {type(exc).__name__}: {exc}")
             continue
-        check = config.get("check", "equals")
 
-        if check == "prefix_exact":
-            ok = result == len(expected) and args[0][:result] == expected
-            detail = f"returned {result}, prefix {args[0][:result]}"
-        elif check == "prefix_multiset":
-            ok = result == len(expected) and sorted(args[0][:result]) == sorted(expected)
-            detail = f"returned {result}, prefix {args[0][:result]}"
-        else:
-            ok = result == expected
-            detail = f"returned {result!r}"
+        ok, detail = _check_result(check, raw_args, args, result, expected)
 
         if ok:
             passed += 1
@@ -131,8 +211,8 @@ def run_problem(slug: str) -> tuple[int, int]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print("Usage: python3 practice/run.py <problem-slug|all>")
+    if len(argv) not in (2, 3):
+        print("Usage: python3 practice/run.py <problem-slug|all> [run|submit]")
         print("Example: python3 practice/run.py remove-element")
         return 2
 

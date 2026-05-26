@@ -2,3 +2,57 @@
 
 Use the course player for lesson order. Check off solved problems here too if useful.
 
+- [ ] [Baseball Game](https://leetcode.com/problems/baseball-game/) - [solution](baseball-game.py) - 05. Stacks
+- [ ] [Binary Search](https://leetcode.com/problems/binary-search/) - [solution](binary-search.py) - 15. Search Array
+- [ ] [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/) - [solution](binary-tree-inorder-traversal.py) - 20. Depth First Search
+- [ ] [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) - [solution](binary-tree-level-order-traversal.py) - 21. Breadth First Search
+- [ ] [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) - [solution](binary-tree-right-side-view.py) - 21. Breadth First Search
+- [ ] [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) - [solution](climbing-stairs.py) - 10. Fibonacci, 33. 1 Dimension DP
+- [ ] [Clone Graph](https://leetcode.com/problems/clone-graph/) - [solution](clone-graph.py) - 32. Adjacency List
+- [ ] [Combination Sum](https://leetcode.com/problems/combination-sum/) - [solution](combination-sum.py) - 23. Tree Maze
+- [ ] [Concatenation Of Array](https://leetcode.com/problems/concatenation-of-array/) - [solution](concatenation-of-array.py) - 04. Dynamic Arrays
+- [ ] [Construct Binary Tree From Preorder And Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) - [solution](construct-binary-tree-from-preorder-and-inorder-traversal.py) - 20. Depth First Search
+- [ ] [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) - [solution](contains-duplicate.py) - 27. Hash Usage
+- [ ] [Counting Bits](https://leetcode.com/problems/counting-bits/) - [solution](counting-bits.py) - 35. Bit Operator
+- [ ] [Course Schedule](https://leetcode.com/problems/course-schedule/) - [solution](course-schedule.py) - 32. Adjacency List
+- [ ] [Delete Node In A BST](https://leetcode.com/problems/delete-node-in-a-bst/) - [solution](delete-node-in-a-bst.py) - 19. BST Insert And Remove
+- [ ] [Design Browser History](https://leetcode.com/problems/design-browser-history/) - [solution](design-browser-history.py) - 07. Doubly Linked Lists
+- [ ] [Design HashMap](https://leetcode.com/problems/design-hashmap/) - [solution](design-hashmap.py) - 28. Hash Implementation
+- [ ] [Design HashSet](https://leetcode.com/problems/design-hashset/) - [solution](design-hashset.py) - 28. Hash Implementation
+- [ ] [Design Linked List](https://leetcode.com/problems/design-linked-list/) - [solution](design-linked-list.py) - 07. Doubly Linked Lists
+- [ ] [Fibonacci Number](https://leetcode.com/problems/fibonacci-number/) - [solution](fibonacci-number.py) - 10. Fibonacci
+- [ ] [House Robber](https://leetcode.com/problems/house-robber/) - [solution](house-robber.py) - 33. 1 Dimension DP
+- [ ] [Implement Stack Using Queues](https://leetcode.com/problems/implement-stack-using-queues/) - [solution](implement-stack-using-queues.py) - 08. Queues
+- [ ] [Insert Into A Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) - [solution](insert-into-a-binary-search-tree.py) - 19. BST Insert And Remove
+- [ ] [K Closest Points To Origin](https://leetcode.com/problems/k-closest-points-to-origin/) - [solution](k-closest-points-to-origin.py) - 26. Heapify
+- [ ] [Kth Largest Element In A Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) - [solution](kth-largest-element-in-a-stream.py) - 25. Push And Pop
+- [ ] [Kth Largest Element In An Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) - [solution](kth-largest-element-in-an-array.py) - 13. Quick Sort, 26. Heapify
+- [ ] [Kth Smallest Element In A BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) - [solution](kth-smallest-element-in-a-bst.py) - 20. Depth First Search
+- [ ] [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) - [solution](last-stone-weight.py) - 26. Heapify
+- [ ] [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) - [solution](longest-common-subsequence.py) - 34. 2 Dimension DP
+- [ ] [Lowest Common Ancestor Of A Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) - [solution](lowest-common-ancestor-of-a-binary-search-tree.py) - 18. Binary Search Trees
+- [ ] [LRU Cache](https://leetcode.com/problems/lru-cache/) - [solution](lru-cache.py) - 27. Hash Usage
+- [ ] [Max Area Of Island](https://leetcode.com/problems/max-area-of-island/) - [solution](max-area-of-island.py) - 30. Matrix DFS
+- [ ] [Merge K Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) - [solution](merge-k-sorted-lists.py) - 12. Merge Sort
+- [ ] [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) - [solution](merge-two-sorted-lists.py) - 06. Singly Linked Lists
+- [ ] [Min Stack](https://leetcode.com/problems/min-stack/) - [solution](min-stack.py) - 05. Stacks
+- [ ] [Number Of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) - [solution](number-of-1-bits.py) - 35. Bit Operator
+- [ ] [Number Of Islands](https://leetcode.com/problems/number-of-islands/) - [solution](number-of-islands.py) - 30. Matrix DFS
+- [ ] [Number Of Students Unable To Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) - [solution](number-of-students-unable-to-eat-lunch.py) - 08. Queues
+- [ ] [Path Sum](https://leetcode.com/problems/path-sum/) - [solution](path-sum.py) - 23. Tree Maze
+- [ ] [Remove Duplicates From Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) - [solution](remove-duplicates-from-sorted-array.py) - 03. Static Arrays
+- [ ] [Remove Element](https://leetcode.com/problems/remove-element/) - [solution](remove-element.py) - 03. Static Arrays
+- [ ] [Reverse Bits](https://leetcode.com/problems/reverse-bits/) - [solution](reverse-bits.py) - 35. Bit Operator
+- [ ] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) - [solution](reverse-linked-list.py) - 06. Singly Linked Lists, 09. Factorial
+- [ ] [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) - [solution](rotting-oranges.py) - 31. Matrix BFS
+- [ ] [Search A 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) - [solution](search-a-2d-matrix.py) - 15. Search Array
+- [ ] [Search In A Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) - [solution](search-in-a-binary-search-tree.py) - 18. Binary Search Trees
+- [ ] [Shortest Path In Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/) - [solution](shortest-path-in-binary-matrix.py) - 31. Matrix BFS
+- [ ] [Shuffle The Array](https://leetcode.com/problems/shuffle-the-array/) - [solution](shuffle-the-array.py) - 03. Static Arrays
+- [ ] [Sort An Array](https://leetcode.com/problems/sort-an-array/) - [solution](sort-an-array.py) - 11. Insertion Sort, 12. Merge Sort, 13. Quick Sort
+- [ ] [Sort Colors](https://leetcode.com/problems/sort-colors/) - [solution](sort-colors.py) - 14. Bucket Sort
+- [ ] [Subsets](https://leetcode.com/problems/subsets/) - [solution](subsets.py) - 23. Tree Maze
+- [ ] [Two Sum](https://leetcode.com/problems/two-sum/) - [solution](two-sum.py) - 27. Hash Usage
+- [ ] [Unique Paths](https://leetcode.com/problems/unique-paths/) - [solution](unique-paths.py) - 34. 2 Dimension DP
+- [ ] [Unique Paths II](https://leetcode.com/problems/unique-paths-ii/) - [solution](unique-paths-ii.py) - 34. 2 Dimension DP
+- [ ] [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) - [solution](valid-parentheses.py) - 05. Stacks
