@@ -535,7 +535,7 @@ const PROBLEM_DIFFICULTY = {
   "fibonacci-number": "Easy",
   "house-robber": "Medium",
   "implement-stack-using-queues": "Easy",
-  "insert-into-a-binary-search-tree": "Easy",
+  "insert-into-a-binary-search-tree": "Medium",
   "k-closest-points-to-origin": "Medium",
   "kth-largest-element-in-a-stream": "Easy",
   "kth-largest-element-in-an-array": "Medium",
@@ -1013,7 +1013,7 @@ const PROBLEM_DETAILS = {
   },
   "insert-into-a-binary-search-tree": {
     title: "Insert Into A Binary Search Tree",
-    difficulty: "Easy",
+    difficulty: "Medium",
     topics: ["Tree", "BST"],
     prompt: "Insert a new value into a BST and return the root. Any valid BST result is accepted.",
     examples: [{ input: "root = [4,2,7,1,3], val = 5", output: "[4,2,7,1,3,5]" }],
