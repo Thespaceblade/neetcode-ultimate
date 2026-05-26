@@ -3,21 +3,48 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DSA Course Player</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file: blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';">
+    <title>NeetCode Ultimate</title>
     <link rel="stylesheet" href="course.css">
   </head>
   <body>
-    <main class="app-shell">
+    <main id="appShell" class="app-shell" data-view="course">
+      <header class="top-nav" aria-label="Primary navigation">
+        <button class="brand-link" type="button" data-route="home" aria-label="NeetCode Ultimate Home">
+          <img class="brand-mark" src="desktop/neetcode-ultimate.png" alt="" aria-hidden="true">
+          <span>NeetCode Ultimate</span>
+        </button>
+        <div class="nav-spacer" aria-hidden="true"></div>
+        <nav class="site-links" aria-label="NeetCode sections">
+          <div class="history-nav" role="group" aria-label="View history">
+            <button id="historyBack" class="nav-icon" type="button" aria-label="Back" title="Back" disabled>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button id="historyForward" class="nav-icon" type="button" aria-label="Forward" title="Forward" disabled>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+          <button class="nav-link active" type="button" data-route="catalog">Courses</button>
+          <button class="nav-link" type="button" data-route="practice">Practice</button>
+          <button class="nav-link" type="button" data-route="roadmap">Roadmap</button>
+        </nav>
+        <div class="nav-spacer" aria-hidden="true"></div>
+      </header>
       <aside class="sidebar" aria-label="Course lessons">
         <header class="sidebar-header">
-          <p class="eyebrow">DSA Course</p>
-          <h1>Course Player</h1>
+          <button id="backToCatalog" class="sidebar-back" type="button" data-route="catalog" aria-label="Back to all courses">
+            <span aria-hidden="true">‹</span>
+            <span>All Courses</span>
+          </button>
+          <div class="progress-ring" aria-label="Course progress">
+            <span id="overallText">0/35</span>
+          </div>
+          <div>
+            <h1 id="sidebarCourseTitle">Algorithms and Data Structures for Beginners</h1>
+            <p id="problemText" class="sidebar-meta">0 / 0 problems</p>
+          </div>
           <div class="progress-block" aria-label="Overall progress">
-            <div class="progress-row">
-              <span id="overallText">0 / 35 lessons</span>
-              <span id="problemText">0 / 0 problems</span>
-            </div>
-            <div class="meter" aria-hidden="true">
+            <div class="meter" data-thin aria-hidden="true">
               <span id="overallMeter"></span>
             </div>
           </div>
@@ -33,49 +60,413 @@
         <nav id="lessonList" class="lesson-list"></nav>
       </aside>
 
-      <section class="lesson-panel" aria-live="polite">
-        <header class="lesson-header">
-          <div>
+      <div class="content-shell">
+        <section id="homeView" class="home-view" aria-label="Home dashboard" hidden>
+          <header class="home-hero">
+            <div class="home-hero-left">
+              <h1 class="home-display">
+                <span class="display-accent">Neetcode</span> <span class="display-line">Ultimate</span>
+              </h1>
+              <section class="home-mini-cal streak-card-v2" aria-label="Calendar">
+                <div class="streak-hero">
+                  <span class="flame-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2.5c1.5 3 4.5 5 4.5 9a4.5 4.5 0 1 1-9 0c0-1.6.8-3 1.7-4 .2 1.2 1 2 1.8 2 0-2.5-1-4 1-7Z" fill="url(#flameGrad)"/>
+                      <path d="M12 12c1 1.5 2 2.5 2 4.5a2.5 2.5 0 1 1-5 0c0-1 .5-1.8 1.2-2.4.2.7.6 1.1 1 1.1 0-1.3-.7-2 .8-3.2Z" fill="#ffd166"/>
+                      <defs>
+                        <linearGradient id="flameGrad" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop offset="0" stop-color="#ff7a18"/>
+                          <stop offset="1" stop-color="#ef3b2c"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </span>
+                  <div class="streak-hero-text">
+                    <strong id="homeCurrentStreak">0</strong>
+                    <span class="streak-hero-suffix">day streak</span>
+                  </div>
+                </div>
+                <div id="homeCalendarGrid" class="calendar-grid" aria-label="Current month calendar"></div>
+              </section>
+              <section class="home-continue" aria-label="Continue learning">
+                <header class="home-continue-head">
+                  <h3>Continue</h3>
+                  <span id="homePathwaySummary" class="home-continue-sub"></span>
+                </header>
+                <div id="homePathwayList" class="home-pathway-list"></div>
+              </section>
+            </div>
+            <div class="home-hero-right" aria-label="Roadmap preview">
+              <svg id="homeRoadmapSvg" class="roadmap-svg mini" role="img" aria-label="NeetCode roadmap preview"></svg>
+            </div>
+          </header>
+        </section>
+
+        <section id="catalogView" class="catalog-view" aria-label="All courses" hidden>
+          <header class="catalog-header">
+            <h1>Courses</h1>
+            <p>Pick a course to start studying.</p>
+          </header>
+          <div id="catalogGrid" class="catalog-grid" role="list"></div>
+        </section>
+
+        <section id="courseView" class="lesson-panel" aria-live="polite">
+          <header class="lesson-header" aria-label="Current lesson">
             <p id="lessonModule" class="eyebrow"></p>
             <h2 id="lessonTitle"></h2>
-          </div>
-          <div class="lesson-actions">
-            <button id="prevLesson" type="button">Prev</button>
-            <button id="nextLesson" type="button">Next</button>
-          </div>
-        </header>
+          </header>
 
-        <section class="video-section">
-          <video id="lessonVideo" controls preload="metadata"></video>
-        </section>
-
-        <section class="workflow-grid">
-          <section class="panel">
-            <div class="panel-heading">
-              <h3>Lesson Work</h3>
-              <button id="markLessonDone" type="button">Mark Done</button>
-            </div>
-            <div id="taskList" class="task-list"></div>
+          <section class="video-section">
+            <video id="lessonVideo" controls preload="metadata"></video>
           </section>
 
-          <section class="panel">
-            <div class="panel-heading">
-              <h3>Files</h3>
-            </div>
+          <section class="lesson-control-bar" aria-label="Lesson actions">
+            <button id="prevLesson" class="icon-button arrow-edge prev" type="button" aria-label="Previous lesson">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <label class="complete-toggle">
+              <input id="markLessonDone" type="checkbox">
+              <span>Mark Complete</span>
+            </label>
+            <div id="taskList" class="task-list" hidden></div>
             <div id="fileLinks" class="file-links"></div>
+            <button id="resetLesson" class="reset-button" type="button">Reset</button>
+            <button id="nextLesson" class="icon-button arrow-edge next" type="button" aria-label="Next lesson">
+              <span aria-hidden="true">›</span>
+            </button>
+          </section>
+
+          <section class="problems-panel">
+            <h3>Suggested Problems</h3>
+            <div class="problem-table-shell">
+              <table class="problem-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Star</th>
+                    <th>Problem</th>
+                    <th>Difficulty</th>
+                    <th>Solution</th>
+                  </tr>
+                </thead>
+                <tbody id="problemList"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="codingPanel" class="coding-panel" aria-label="Local coding problem" hidden>
+            <div class="coding-header">
+              <div>
+                <p id="codingMeta" class="coding-meta"></p>
+                <h3 id="codingTitle">Code Problem</h3>
+              </div>
+              <div class="coding-actions">
+                <button id="saveCode" type="button">Save</button>
+                <button id="runTests" type="button">Run Tests</button>
+                <button id="openCodeFile" type="button">Open File</button>
+                <button id="openLeetcode" type="button">LeetCode</button>
+              </div>
+            </div>
+            <div id="codeEditor" class="code-editor" aria-label="Local solution editor"></div>
+            <div id="testOutput" class="test-output" aria-live="polite"></div>
+          </section>
+
+          <section class="article-panel" aria-label="Lesson article and reference">
+            <div class="article-header">
+              <h3>Lesson Article</h3>
+              <div id="articleLinks" class="article-links"></div>
+            </div>
           </section>
         </section>
 
-        <section class="panel problems-panel">
-          <div class="panel-heading">
-            <h3>Problems</h3>
-            <button id="resetLesson" type="button">Reset Lesson</button>
+        <section id="roadmapView" class="roadmap-view" aria-label="NeetCode roadmap" hidden>
+          <div class="roadmap-canvas-shell">
+            <svg id="roadmapSvg" class="roadmap-svg" viewBox="0 0 1240 1120" role="img" aria-label="NeetCode 150 roadmap"></svg>
           </div>
-          <div id="problemList" class="problem-list"></div>
+          <aside class="roadmap-sidebar" aria-label="Roadmap progress">
+            <section class="roadmap-progress-card">
+              <div class="difficulty-stack">
+                <p><span class="easy">Easy</span><strong id="roadmapEasyCount">0/28</strong></p>
+                <p><span class="medium">Med</span><strong id="roadmapMediumCount">0/101</strong></p>
+                <p><span class="hard">Hard</span><strong id="roadmapHardCount">0/21</strong></p>
+              </div>
+              <div class="roadmap-ring" aria-label="Roadmap solved progress">
+                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52"></circle>
+                  <circle id="roadmapRingEasy" cx="60" cy="60" r="52"></circle>
+                  <circle id="roadmapRingMedium" cx="60" cy="60" r="46"></circle>
+                  <circle id="roadmapRingHard" cx="60" cy="60" r="40"></circle>
+                </svg>
+                <div><strong id="roadmapSolvedCount">0</strong><span>/150 Solved</span></div>
+              </div>
+              <button id="roadmapListButton" class="roadmap-list-button" type="button">NeetCode 150</button>
+              <div class="roadmap-tools">
+                <button id="roadmapReset" type="button" aria-label="Reset roadmap">Reset</button>
+                <button id="roadmapAbout" type="button" aria-label="About roadmap">?</button>
+                <button id="roadmapSettings" type="button" aria-label="Roadmap settings">Settings</button>
+              </div>
+            </section>
+            <section class="streak-card streak-card-v2">
+              <div class="streak-hero">
+                <span class="flame-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.5c1.5 3 4.5 5 4.5 9a4.5 4.5 0 1 1-9 0c0-1.6.8-3 1.7-4 .2 1.2 1 2 1.8 2 0-2.5-1-4 1-7Z" fill="url(#flameGradRoadmap)"/>
+                    <path d="M12 12c1 1.5 2 2.5 2 4.5a2.5 2.5 0 1 1-5 0c0-1 .5-1.8 1.2-2.4.2.7.6 1.1 1 1.1 0-1.3-.7-2 .8-3.2Z" fill="#ffd166"/>
+                    <defs>
+                      <linearGradient id="flameGradRoadmap" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#ff7a18"/>
+                        <stop offset="1" stop-color="#ef3b2c"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
+                <div class="streak-hero-text">
+                  <strong id="currentStreak">0</strong>
+                  <span class="streak-hero-suffix">day streak</span>
+                </div>
+              </div>
+              <div class="streak-meta">
+                <div class="streak-meta-cell">
+                  <span>Best</span>
+                  <strong id="bestStreak">0</strong>
+                </div>
+                <div class="streak-meta-cell">
+                  <span id="streakDay">Day 25</span>
+                  <strong id="streakTime">00:00:00</strong>
+                </div>
+              </div>
+              <div class="calendar-head">
+                <button id="prevMonth" type="button" aria-label="Previous month">&lt;</button>
+                <strong id="calendarMonth">May 2026</strong>
+                <button id="nextMonth" type="button" aria-label="Next month">&gt;</button>
+              </div>
+              <div id="calendarGrid" class="calendar-grid" aria-label="Current month calendar"></div>
+            </section>
+          </aside>
+          <aside id="topicDrawer" class="topic-drawer" aria-label="Topic problems" hidden>
+            <button id="closeTopicDrawer" class="drawer-close" type="button">ESC</button>
+            <header>
+              <h2 id="topicTitle"></h2>
+              <p id="topicProgress"></p>
+              <div class="topic-meter"><span id="topicMeter"></span></div>
+            </header>
+            <section class="prereq-section">
+              <h3>Prerequisites</h3>
+              <div id="topicPrereqs" class="prereq-grid"></div>
+            </section>
+            <div class="problem-table-shell dark-table">
+              <table class="problem-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Star</th>
+                    <th>Problem</th>
+                    <th>Difficulty</th>
+                    <th>Solution</th>
+                  </tr>
+                </thead>
+                <tbody id="topicProblemList"></tbody>
+              </table>
+            </div>
+          </aside>
         </section>
-      </section>
-    </main>
 
+        <section id="practiceView" class="practice-view" aria-label="Practice problems" hidden>
+          <div class="practice-header">
+            <h2>Practice Problems</h2>
+            <div class="practice-tools">
+              <input id="practiceSearch" type="search" placeholder="Search problems…" aria-label="Search problems">
+              <button id="practiceFiltersBtn" class="practice-filter-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+                <svg class="filter-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 3.5h11l-4 5v4l-3 1.5v-5.5l-4-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span>Filters</span>
+                <span id="practiceFilterCount" class="filter-count" hidden>0</span>
+              </button>
+              <button id="practiceClearBtn" class="practice-clear-btn" type="button" aria-label="Clear all filters" title="Clear all filters">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 4.5h10M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5 4.5l.7 8a1.2 1.2 0 0 0 1.2 1.1h2.2a1.2 1.2 0 0 0 1.2-1.1l.7-8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div id="practiceFilterPopover" class="practice-filter-popover" role="dialog" aria-label="Filter problems" hidden>
+              <div class="filter-popover-head">
+                <span>Match</span>
+                <select id="practiceMatchMode" aria-label="Match all or any filters">
+                  <option value="all">All</option>
+                  <option value="any">Any</option>
+                </select>
+                <span>of the following filters:</span>
+              </div>
+              <div id="filterRowDifficulty" class="filter-row" data-dimension="difficulty">
+                <div class="filter-row-label">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 13h3V8H2v5Zm4.5 0h3V5h-3v8Zm4.5 0h3V3h-3v10Z" fill="currentColor" opacity="0.85"/></svg>
+                  <span>Difficulty</span>
+                </div>
+                <button class="is-isnot-toggle" type="button" data-dimension="difficulty">is</button>
+                <div class="chip-multiselect" data-dimension="difficulty"></div>
+              </div>
+              <div id="filterRowStatus" class="filter-row" data-dimension="status">
+                <div class="filter-row-label">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8.2 7.2 9.8l3.3-3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Status</span>
+                </div>
+                <button class="is-isnot-toggle" type="button" data-dimension="status">is</button>
+                <div class="chip-multiselect" data-dimension="status"></div>
+              </div>
+              <div id="filterRowTopics" class="filter-row" data-dimension="topics">
+                <div class="filter-row-label">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2 2 5l6 3 6-3-6-3Zm0 6L2 11l6 3 6-3-6-3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  <span>Topics</span>
+                </div>
+                <button class="is-isnot-toggle" type="button" data-dimension="topics">is</button>
+                <div class="chip-multiselect" data-dimension="topics"></div>
+              </div>
+              <div id="filterRowStarred" class="filter-row" data-dimension="starred">
+                <div class="filter-row-label">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m8 2.5 1.7 3.5 3.8.5-2.8 2.7.7 3.8L8 11.2l-3.4 1.8.7-3.8L2.5 6.5l3.8-.5L8 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  <span>Starred</span>
+                </div>
+                <button class="is-isnot-toggle" type="button" data-dimension="starred">is</button>
+                <div class="chip-multiselect" data-dimension="starred"></div>
+              </div>
+              <div class="filter-row-footer">
+                <button id="practiceFilterClearAll" type="button" class="filter-clear-link">Clear all</button>
+                <button id="practiceFilterDone" type="button" class="filter-done-btn">Done</button>
+              </div>
+            </div>
+          </div>
+          <div id="practiceActiveFilters" class="practice-active-filters" hidden></div>
+          <div id="practiceAccordion" class="practice-accordion"></div>
+        </section>
+
+        <section id="problemWorkspace" class="problem-workspace" aria-label="Problem workspace" hidden>
+          <section class="problem-left-pane">
+            <nav class="problem-tabs" aria-label="Problem tabs">
+              <button class="active" type="button" data-problem-tab="question">Question</button>
+              <button type="button" data-problem-tab="solution">Solution</button>
+              <button type="button" data-problem-tab="submissions">Submissions</button>
+              <button type="button" data-problem-tab="discuss">Discuss</button>
+            </nav>
+            <div id="problemContent" class="problem-content"></div>
+          </section>
+          <div id="workspaceResizer" class="workspace-resizer" role="separator" aria-orientation="vertical" aria-label="Resize panels" tabindex="0"></div>
+          <section class="ide-pane" aria-label="Code editor">
+            <header class="ide-toolbar">
+              <div class="ide-left-tools">
+                <select id="languageSelect" aria-label="Language">
+                  <option value="java">Java 21</option>
+                  <option value="python">Python 3</option>
+                </select>
+                <button id="languageInfo" type="button" aria-label="Language info">i</button>
+                <span class="autosave-dot">Auto</span>
+              </div>
+              <div class="ide-icon-tools">
+                <button id="formatCode" type="button" title="Format code">Format</button>
+                <button id="resetWorkspaceCode" type="button" title="Reset code">Reset</button>
+                <button id="workspaceSettings" type="button" title="Editor settings">Settings</button>
+                <button id="workspaceFullscreen" type="button" title="Fullscreen">Full</button>
+              </div>
+            </header>
+            <div class="solution-tabs">
+              <button class="active" type="button">Solution 1</button>
+              <button id="addSolutionTab" type="button">+</button>
+              <span></span>
+              <button id="neetBotButton" type="button">NeetBot</button>
+              <button id="hintButton" type="button">Hint</button>
+              <p id="cursorPosition">Ln 1, Col 1</p>
+            </div>
+            <div class="editor-shell" id="editorShell">
+              <div id="workspaceEditor" class="workspace-editor" aria-label="Solution editor"></div>
+            </div>
+            <div id="hintPanel" class="hint-panel" hidden>
+              <div class="hint-header">
+                <button id="prevHint" class="hint-nav-btn prev" type="button" aria-label="Previous hint">‹</button>
+                <span id="hintCounter">Hint 1 / 3</span>
+                <button id="closeHint" type="button" aria-label="Close hints">×</button>
+                <button id="nextHint" class="hint-nav-btn next" type="button" aria-label="Next hint">›</button>
+              </div>
+              <p id="hintText" class="hint-text"></p>
+            </div>
+
+            <section class="console-panel" aria-label="Console">
+              <div class="console-tabs">
+                <button class="active" type="button">Test Case</button>
+                <button type="button">Output</button>
+              </div>
+              <div class="case-tabs">
+                <button class="active" type="button">Case 1</button>
+                <button type="button">Case 2</button>
+                <button type="button">+</button>
+              </div>
+              <label class="case-input">
+                <span id="caseInputLabel">nums =</span>
+                <textarea id="caseInput" spellcheck="false">[1,2,3,3]</textarea>
+              </label>
+              <div id="workspaceOutput" class="workspace-output" aria-live="polite"></div>
+              <footer class="console-actions">
+                <button id="foldConsole" type="button">Console</button>
+                <span></span>
+                <button id="runWorkspaceCode" type="button">Run</button>
+                <button id="submitWorkspaceCode" class="submit-button" type="button">Submit</button>
+              </footer>
+            </section>
+          </section>
+        </section>
+      </div>
+    </main>
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+    <dialog id="editorSettingsDialog" class="app-dialog" aria-labelledby="editorSettingsTitle">
+      <form method="dialog">
+        <header>
+          <h2 id="editorSettingsTitle">Editor Settings</h2>
+          <button type="submit" aria-label="Close editor settings">×</button>
+        </header>
+        <label>
+          <span>Font Size</span>
+          <select id="editorFontSize">
+            <option value="12">12px</option>
+            <option value="14">14px</option>
+            <option value="16">16px</option>
+            <option value="18">18px</option>
+            <option value="20">20px</option>
+          </select>
+        </label>
+        <label>
+          <span>Tab Size</span>
+          <select id="editorTabSize">
+            <option value="2">2 Spaces</option>
+            <option value="4">4 Spaces</option>
+          </select>
+        </label>
+        <label class="dialog-check">
+          <input id="celebrationToggle" type="checkbox">
+          <span>Celebration Animation</span>
+        </label>
+        <footer>
+          <button type="submit">Close</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="roadmapDialog" class="app-dialog" aria-labelledby="roadmapDialogTitle">
+      <form method="dialog">
+        <header>
+          <h2 id="roadmapDialogTitle">Roadmap</h2>
+          <button type="submit" aria-label="Close roadmap dialog">×</button>
+        </header>
+        <div id="roadmapDialogBody" class="dialog-body"></div>
+        <footer>
+          <button id="roadmapDialogConfirm" type="button" hidden>Confirm</button>
+          <button type="submit">Close</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="data/neetcode150.js"></script>
+    <script src="data/courses.js"></script>
+    <script src="assets/vendor/codemirror.bundle.js"></script>
     <script src="course.js"></script>
   </body>
 </html>

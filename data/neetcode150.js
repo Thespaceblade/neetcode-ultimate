@@ -199,7 +199,7 @@ window.NEETCODE_150 = {
         {
           "title": "Best Time to Buy And Sell Stock",
           "slug": "best-time-to-buy-and-sell-stock",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
         },
         {
@@ -223,13 +223,13 @@ window.NEETCODE_150 = {
         {
           "title": "Minimum Window Substring",
           "slug": "minimum-window-substring",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/minimum-window-substring/"
         },
         {
           "title": "Sliding Window Maximum",
           "slug": "sliding-window-maximum",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/sliding-window-maximum/"
         }
       ]
@@ -281,7 +281,7 @@ window.NEETCODE_150 = {
         {
           "title": "Largest Rectangle In Histogram",
           "slug": "largest-rectangle-in-histogram",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
         }
       ]
@@ -333,7 +333,7 @@ window.NEETCODE_150 = {
         {
           "title": "Median of Two Sorted Arrays",
           "slug": "median-of-two-sorted-arrays",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
         }
       ]
@@ -385,7 +385,7 @@ window.NEETCODE_150 = {
         {
           "title": "Linked List Cycle",
           "slug": "linked-list-cycle",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/linked-list-cycle/"
         },
         {
@@ -403,13 +403,13 @@ window.NEETCODE_150 = {
         {
           "title": "Merge K Sorted Lists",
           "slug": "merge-k-sorted-lists",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
         },
         {
           "title": "Reverse Nodes In K Group",
           "slug": "reverse-nodes-in-k-group",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
         }
       ]
@@ -425,37 +425,37 @@ window.NEETCODE_150 = {
         {
           "title": "Invert Binary Tree",
           "slug": "invert-binary-tree",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/invert-binary-tree/"
         },
         {
           "title": "Maximum Depth of Binary Tree",
           "slug": "maximum-depth-of-binary-tree",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
         },
         {
           "title": "Diameter of Binary Tree",
           "slug": "diameter-of-binary-tree",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/diameter-of-binary-tree/"
         },
         {
           "title": "Balanced Binary Tree",
           "slug": "balanced-binary-tree",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/balanced-binary-tree/"
         },
         {
           "title": "Same Tree",
           "slug": "same-tree",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/same-tree/"
         },
         {
           "title": "Subtree of Another Tree",
           "slug": "subtree-of-another-tree",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/subtree-of-another-tree/"
         },
         {
@@ -503,13 +503,13 @@ window.NEETCODE_150 = {
         {
           "title": "Binary Tree Maximum Path Sum",
           "slug": "binary-tree-maximum-path-sum",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
         },
         {
           "title": "Serialize And Deserialize Binary Tree",
           "slug": "serialize-and-deserialize-binary-tree",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
         }
       ]
@@ -537,7 +537,7 @@ window.NEETCODE_150 = {
         {
           "title": "Word Search II",
           "slug": "word-search-ii",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/word-search-ii/"
         }
       ]
@@ -553,7 +553,7 @@ window.NEETCODE_150 = {
         {
           "title": "Kth Largest Element In a Stream",
           "slug": "kth-largest-element-in-a-stream",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
         },
         {
@@ -589,7 +589,7 @@ window.NEETCODE_150 = {
         {
           "title": "Find Median From Data Stream",
           "slug": "find-median-from-data-stream",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/find-median-from-data-stream/"
         }
       ]
@@ -653,7 +653,7 @@ window.NEETCODE_150 = {
         {
           "title": "N Queens",
           "slug": "n-queens",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/n-queens/"
         }
       ]
@@ -741,7 +741,7 @@ window.NEETCODE_150 = {
         {
           "title": "Word Ladder",
           "slug": "word-ladder",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/word-ladder/"
         }
       ]
@@ -757,7 +757,7 @@ window.NEETCODE_150 = {
         {
           "title": "Reconstruct Itinerary",
           "slug": "reconstruct-itinerary",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/reconstruct-itinerary/"
         },
         {
@@ -775,13 +775,13 @@ window.NEETCODE_150 = {
         {
           "title": "Swim In Rising Water",
           "slug": "swim-in-rising-water",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/swim-in-rising-water/"
         },
         {
           "title": "Alien Dictionary",
           "slug": "alien-dictionary",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/alien-dictionary/"
         },
         {
@@ -809,7 +809,7 @@ window.NEETCODE_150 = {
         {
           "title": "Min Cost Climbing Stairs",
           "slug": "min-cost-climbing-stairs",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"
         },
         {
@@ -921,13 +921,13 @@ window.NEETCODE_150 = {
         {
           "title": "Longest Increasing Path In a Matrix",
           "slug": "longest-increasing-path-in-a-matrix",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/"
         },
         {
           "title": "Distinct Subsequences",
           "slug": "distinct-subsequences",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/distinct-subsequences/"
         },
         {
@@ -939,13 +939,13 @@ window.NEETCODE_150 = {
         {
           "title": "Burst Balloons",
           "slug": "burst-balloons",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/burst-balloons/"
         },
         {
           "title": "Regular Expression Matching",
           "slug": "regular-expression-matching",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/regular-expression-matching/"
         }
       ]
@@ -1049,7 +1049,7 @@ window.NEETCODE_150 = {
         {
           "title": "Minimum Interval to Include Each Query",
           "slug": "minimum-interval-to-include-each-query",
-          "difficulty": "Medium",
+          "difficulty": "Hard",
           "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/"
         }
       ]
@@ -1083,13 +1083,13 @@ window.NEETCODE_150 = {
         {
           "title": "Happy Number",
           "slug": "happy-number",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/happy-number/"
         },
         {
           "title": "Plus One",
           "slug": "plus-one",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/plus-one/"
         },
         {
@@ -1123,7 +1123,7 @@ window.NEETCODE_150 = {
         {
           "title": "Single Number",
           "slug": "single-number",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/single-number/"
         },
         {
@@ -1141,13 +1141,13 @@ window.NEETCODE_150 = {
         {
           "title": "Reverse Bits",
           "slug": "reverse-bits",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/reverse-bits/"
         },
         {
           "title": "Missing Number",
           "slug": "missing-number",
-          "difficulty": "Medium",
+          "difficulty": "Easy",
           "url": "https://leetcode.com/problems/missing-number/"
         },
         {
