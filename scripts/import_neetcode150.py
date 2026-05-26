@@ -12,7 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "neetcode150.js"
 
+# Authoritative difficulty map for all 150 NeetCode problems.
+# Totals: 28 Easy, 101 Medium, 21 Hard. The parser used to default unknown
+# slugs to "Medium", which silently corrupted ~120 entries (Trees easies,
+# all the Hard problems, etc.). This map covers every slug emitted by the
+# import so future regenerations stay correct.
 DIFFICULTY = {
+    # Arrays & Hashing
     "contains-duplicate": "Easy",
     "valid-anagram": "Easy",
     "two-sum": "Easy",
@@ -22,27 +28,164 @@ DIFFICULTY = {
     "valid-sudoku": "Medium",
     "encode-and-decode-strings": "Medium",
     "longest-consecutive-sequence": "Medium",
+    # Two Pointers
     "valid-palindrome": "Easy",
     "two-sum-ii-input-array-is-sorted": "Medium",
     "3sum": "Medium",
     "container-with-most-water": "Medium",
     "trapping-rain-water": "Hard",
+    # Sliding Window
+    "best-time-to-buy-and-sell-stock": "Easy",
+    "longest-substring-without-repeating-characters": "Medium",
+    "longest-repeating-character-replacement": "Medium",
+    "permutation-in-string": "Medium",
+    "minimum-window-substring": "Hard",
+    "sliding-window-maximum": "Hard",
+    # Stack
     "valid-parentheses": "Easy",
     "min-stack": "Medium",
+    "evaluate-reverse-polish-notation": "Medium",
+    "generate-parentheses": "Medium",
+    "daily-temperatures": "Medium",
+    "car-fleet": "Medium",
+    "largest-rectangle-in-histogram": "Hard",
+    # Binary Search
     "binary-search": "Easy",
     "search-a-2d-matrix": "Medium",
+    "koko-eating-bananas": "Medium",
+    "search-in-rotated-sorted-array": "Medium",
+    "find-minimum-in-rotated-sorted-array": "Medium",
+    "time-based-key-value-store": "Medium",
+    "median-of-two-sorted-arrays": "Hard",
+    # Linked List
     "reverse-linked-list": "Easy",
     "merge-two-sorted-lists": "Easy",
-    "kth-largest-element-in-an-array": "Medium",
+    "reorder-list": "Medium",
+    "remove-nth-node-from-end-of-list": "Medium",
+    "copy-list-with-random-pointer": "Medium",
+    "add-two-numbers": "Medium",
+    "linked-list-cycle": "Easy",
+    "find-the-duplicate-number": "Medium",
+    "lru-cache": "Medium",
+    "merge-k-sorted-lists": "Hard",
+    "reverse-nodes-in-k-group": "Hard",
+    # Trees
+    "invert-binary-tree": "Easy",
+    "maximum-depth-of-binary-tree": "Easy",
+    "diameter-of-binary-tree": "Easy",
+    "balanced-binary-tree": "Easy",
+    "same-tree": "Easy",
+    "subtree-of-another-tree": "Easy",
+    "lowest-common-ancestor-of-a-binary-search-tree": "Medium",
+    "binary-tree-level-order-traversal": "Medium",
+    "binary-tree-right-side-view": "Medium",
+    "count-good-nodes-in-binary-tree": "Medium",
+    "validate-binary-search-tree": "Medium",
+    "kth-smallest-element-in-a-bst": "Medium",
+    "construct-binary-tree-from-preorder-and-inorder-traversal": "Medium",
+    "binary-tree-maximum-path-sum": "Hard",
+    "serialize-and-deserialize-binary-tree": "Hard",
+    # Tries
+    "implement-trie-prefix-tree": "Medium",
+    "design-add-and-search-words-data-structure": "Medium",
+    "word-search-ii": "Hard",
+    # Heap / Priority Queue
+    "kth-largest-element-in-a-stream": "Easy",
     "last-stone-weight": "Easy",
-    "climbing-stairs": "Easy",
-    "house-robber": "Medium",
+    "k-closest-points-to-origin": "Medium",
+    "kth-largest-element-in-an-array": "Medium",
+    "task-scheduler": "Medium",
+    "design-twitter": "Medium",
+    "find-median-from-data-stream": "Hard",
+    # Backtracking
+    "subsets": "Medium",
+    "combination-sum": "Medium",
+    "permutations": "Medium",
+    "subsets-ii": "Medium",
+    "combination-sum-ii": "Medium",
+    "word-search": "Medium",
+    "palindrome-partitioning": "Medium",
+    "letter-combinations-of-a-phone-number": "Medium",
+    "n-queens": "Hard",
+    # Graphs
     "number-of-islands": "Medium",
     "clone-graph": "Medium",
+    "max-area-of-island": "Medium",
+    "pacific-atlantic-water-flow": "Medium",
+    "surrounded-regions": "Medium",
+    "rotting-oranges": "Medium",
+    "walls-and-gates": "Medium",
     "course-schedule": "Medium",
+    "course-schedule-ii": "Medium",
+    "redundant-connection": "Medium",
+    "number-of-connected-components-in-an-undirected-graph": "Medium",
+    "graph-valid-tree": "Medium",
+    "word-ladder": "Hard",
+    # Advanced Graphs
+    "reconstruct-itinerary": "Hard",
+    "min-cost-to-connect-all-points": "Medium",
+    "network-delay-time": "Medium",
+    "swim-in-rising-water": "Hard",
+    "alien-dictionary": "Hard",
+    "cheapest-flights-within-k-stops": "Medium",
+    # 1-D Dynamic Programming
+    "climbing-stairs": "Easy",
+    "min-cost-climbing-stairs": "Easy",
+    "house-robber": "Medium",
+    "house-robber-ii": "Medium",
+    "longest-palindromic-substring": "Medium",
+    "palindromic-substrings": "Medium",
+    "decode-ways": "Medium",
+    "coin-change": "Medium",
+    "maximum-product-subarray": "Medium",
+    "word-break": "Medium",
+    "longest-increasing-subsequence": "Medium",
+    "partition-equal-subset-sum": "Medium",
+    # 2-D Dynamic Programming
+    "unique-paths": "Medium",
+    "longest-common-subsequence": "Medium",
+    "best-time-to-buy-and-sell-stock-with-cooldown": "Medium",
+    "coin-change-ii": "Medium",
+    "target-sum": "Medium",
+    "interleaving-string": "Medium",
+    "longest-increasing-path-in-a-matrix": "Hard",
+    "distinct-subsequences": "Hard",
+    "edit-distance": "Medium",
+    "burst-balloons": "Hard",
+    "regular-expression-matching": "Hard",
+    # Greedy
+    "maximum-subarray": "Medium",
+    "jump-game": "Medium",
+    "jump-game-ii": "Medium",
+    "gas-station": "Medium",
+    "hand-of-straights": "Medium",
+    "merge-triplets-to-form-target-triplet": "Medium",
+    "partition-labels": "Medium",
+    "valid-parenthesis-string": "Medium",
+    # Intervals
+    "insert-interval": "Medium",
+    "merge-intervals": "Medium",
+    "non-overlapping-intervals": "Medium",
     "meeting-rooms": "Easy",
+    "meeting-rooms-ii": "Medium",
+    "minimum-interval-to-include-each-query": "Hard",
+    # Math & Geometry
+    "rotate-image": "Medium",
+    "spiral-matrix": "Medium",
+    "set-matrix-zeroes": "Medium",
+    "happy-number": "Easy",
+    "plus-one": "Easy",
+    "pow-x-n": "Medium",
+    "multiply-strings": "Medium",
+    "detect-squares": "Medium",
+    # Bit Manipulation
+    "single-number": "Easy",
     "number-of-1-bits": "Easy",
     "counting-bits": "Easy",
+    "reverse-bits": "Easy",
+    "missing-number": "Easy",
+    "sum-of-two-integers": "Medium",
+    "reverse-integer": "Medium",
 }
 
 TOPIC_POSITIONS = {
@@ -148,10 +291,17 @@ def parse_readme(path: Path) -> list[dict]:
             continue
 
         slug = slugify(title)
+        if slug not in DIFFICULTY:
+            # Hard-fail instead of silently defaulting to "Medium" — that bug
+            # previously corrupted ~120 problems in data/neetcode150.js.
+            raise ValueError(
+                f"Missing LeetCode difficulty for slug {slug!r} (title: {title!r}). "
+                "Add it to DIFFICULTY above before re-running the import."
+            )
         current["problems"].append({
             "title": title,
             "slug": slug,
-            "difficulty": DIFFICULTY.get(slug, "Medium"),
+            "difficulty": DIFFICULTY[slug],
             "url": f"https://leetcode.com/problems/{slug}/",
         })
 
