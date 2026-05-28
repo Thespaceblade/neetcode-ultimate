@@ -1,5 +1,7 @@
 # NeetCode DSA Beginners
 
+**Agents / Windows setup:** see [`AGENTS.md`](AGENTS.md). **Sharing the app with a friend:** see [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md).
+
 Open `course.html` to use the local NeetCode-style lesson player. The top-nav **Courses** tab now opens a catalog of every course in `../` (DSA, System Design for Beginners, System Design Interview 2022, OOD Interviews 2023); pick a card to load that course into the sidebar + player.
 
 Or launch the desktop app:
@@ -62,12 +64,15 @@ Desktop app commands:
 ```bash
 npm start
 npm run make:icon
-npm run make:mac
+npm run make:mac              # macOS lightweight launcher
 npm run make:mac:self-contained
+npm run make:win              # Windows lightweight launcher (run on Windows)
+npm run make:win:self-contained
 ```
 
-`make:mac` builds a lightweight launcher pointed at this course folder.
-`make:mac:self-contained` builds a larger app bundle with the local course files, videos, references, and practice stubs included.
+`make:mac` / `make:win` build a lightweight launcher pointed at this course folder (set `desktop/course-root.json` from `desktop/course-root.json.example`).
+
+`make:mac:self-contained` / `make:win:self-contained` build a larger bundle with course files, videos, references, and practice stubs included (requires `source/` present before packing).
 
 ## Auto-push solutions to GitHub
 

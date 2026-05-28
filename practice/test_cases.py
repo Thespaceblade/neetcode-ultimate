@@ -11,6 +11,12 @@ this dict and dispatches on ``kind``:
   ``unordered_lists``).
 - ``class_ops``: replay a sequence of ``(op, args)`` against the requested
   class and compare the per-op return values.
+- ``encode_decode``: call ``Solution.encode`` then ``Solution.decode`` and
+  verify the roundtrip equals the original ``args[0]`` list of strings.
+
+The optional ``java_arg_types`` list lets ``run_java.py`` override the
+inferred Java argument type for individual positional args (e.g. emit
+``char[][]`` for what Python stores as ``list[list[str]]``).
 """
 
 TESTS = {
@@ -509,6 +515,7 @@ TESTS = {
     "number-of-islands": {
         "kind": "solution_method",
         "method": "numIslands",
+        "java_arg_types": ["char[][]"],
         "cases": [
             {
                 "args": [[
@@ -653,4 +660,109 @@ TESTS = {
             {"args": [4294967293], "expected": 3221225471},
         ],
     },
+
+    # ------------------------------------------------------------------
+    # NEETCODE 150 - ARRAYS & HASHING
+    # ------------------------------------------------------------------
+    "valid-anagram": {
+        "kind": "solution_method",
+        "method": "isAnagram",
+        "cases": [
+            {"args": ["anagram", "nagaram"], "expected": True},
+            {"args": ["rat", "car"], "expected": False},
+            {"args": ["a", "ab"], "expected": False},
+            {"args": ["", ""], "expected": True},
+        ],
+    },
+    "group-anagrams": {
+        "kind": "solution_method",
+        "method": "groupAnagrams",
+        "check": "unordered_lists",
+        "cases": [
+            {
+                "args": [["eat", "tea", "tan", "ate", "nat", "bat"]],
+                "expected": [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]],
+            },
+            {"args": [[""]], "expected": [[""]]},
+            {"args": [["a"]], "expected": [["a"]]},
+        ],
+    },
+    "top-k-frequent-elements": {
+        "kind": "solution_method",
+        "method": "topKFrequent",
+        "check": "unordered",
+        "cases": [
+            {"args": [[1, 1, 1, 2, 2, 3], 2], "expected": [1, 2]},
+            {"args": [[1], 1], "expected": [1]},
+        ],
+    },
+    "product-of-array-except-self": {
+        "kind": "solution_method",
+        "method": "productExceptSelf",
+        "cases": [
+            {"args": [[1, 2, 3, 4]], "expected": [24, 12, 8, 6]},
+            {"args": [[-1, 1, 0, -3, 3]], "expected": [0, 0, 9, 0, 0]},
+        ],
+    },
+    "valid-sudoku": {
+        "kind": "solution_method",
+        "method": "isValidSudoku",
+        # The Java runner emits this single argument as `char[][]` instead of
+        # the default String[][] inferred from list[list[str]].
+        "java_arg_types": ["char[][]"],
+        "cases": [
+            {
+                "args": [[
+                    ["5", "3", ".", ".", "7", ".", ".", ".", "."],
+                    ["6", ".", ".", "1", "9", "5", ".", ".", "."],
+                    [".", "9", "8", ".", ".", ".", ".", "6", "."],
+                    ["8", ".", ".", ".", "6", ".", ".", ".", "3"],
+                    ["4", ".", ".", "8", ".", "3", ".", ".", "1"],
+                    ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+                    [".", "6", ".", ".", ".", ".", "2", "8", "."],
+                    [".", ".", ".", "4", "1", "9", ".", ".", "5"],
+                    [".", ".", ".", ".", "8", ".", ".", "7", "9"],
+                ]],
+                "expected": True,
+            },
+            {
+                "args": [[
+                    ["8", "3", ".", ".", "7", ".", ".", ".", "."],
+                    ["6", ".", ".", "1", "9", "5", ".", ".", "."],
+                    [".", "9", "8", ".", ".", ".", ".", "6", "."],
+                    ["8", ".", ".", ".", "6", ".", ".", ".", "3"],
+                    ["4", ".", ".", "8", ".", "3", ".", ".", "1"],
+                    ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+                    [".", "6", ".", ".", ".", ".", "2", "8", "."],
+                    [".", ".", ".", "4", "1", "9", ".", ".", "5"],
+                    [".", ".", ".", ".", "8", ".", ".", "7", "9"],
+                ]],
+                "expected": False,
+            },
+        ],
+    },
+    "longest-consecutive-sequence": {
+        "kind": "solution_method",
+        "method": "longestConsecutive",
+        "cases": [
+            {"args": [[100, 4, 200, 1, 3, 2]], "expected": 4},
+            {"args": [[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]], "expected": 9},
+            {"args": [[]], "expected": 0},
+        ],
+    },
+    "encode-and-decode-strings": {
+        "kind": "encode_decode",
+        "cases": [
+            {"args": [["neet", "code", "love", "you"]]},
+            {"args": [["we", "say", ":", "yes"]]},
+            {"args": [[""]]},
+            {"args": [[]]},
+        ],
+    },
 }
+
+
+from neetcode150_specs import NEETCODE150_TESTS
+
+for _slug, _config in NEETCODE150_TESTS.items():
+    TESTS.setdefault(_slug, _config)

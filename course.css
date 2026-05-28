@@ -1989,6 +1989,7 @@ video {
 
 /* ── Problem workspace / IDE ──────────────────────────────── */
 .problem-workspace {
+  position: relative;
   display: grid;
   grid-template-columns: var(--ws-left, 45%) 6px minmax(0, 1fr);
   height: calc(100vh - 52px);
@@ -1996,6 +1997,82 @@ video {
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
+}
+
+.screenshot-fab {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface, var(--bg));
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    opacity var(--t-fast) var(--ease);
+}
+.screenshot-fab:hover {
+  background: var(--accent-tint);
+  color: var(--text);
+  border-color: var(--accent);
+}
+.screenshot-fab:active {
+  transform: scale(0.97);
+}
+.screenshot-fab:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.screenshot-fab svg {
+  width: 16px;
+  height: 16px;
+}
+.screenshot-fab.is-success {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-tint);
+}
+.screenshot-fab-label {
+  white-space: nowrap;
+}
+
+.screenshot-toast {
+  position: absolute;
+  bottom: 56px;
+  left: 14px;
+  z-index: 41;
+  padding: 6px 10px;
+  border-radius: var(--r-2);
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.screenshot-toast[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.screenshot-toast.is-error {
+  background: rgba(190, 50, 50, 0.92);
 }
 
 .problem-left-pane,
@@ -2057,7 +2134,7 @@ body.workspace-resizing * {
 .problem-tabs button {
   position: relative;
   color: var(--text-3);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   transition: color var(--t-fast) var(--ease);
 }
@@ -2075,25 +2152,27 @@ body.workspace-resizing * {
 
 .problem-content {
   overflow: auto;
-  padding: 28px;
+  padding: 24px 22px;
+  font-size: 13px;
 }
 .problem-content h1 {
   max-width: none;
-  margin-bottom: 14px;
-  font-size: 26px;
+  margin-bottom: 12px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 .problem-content h2 {
-  margin: 28px 0 12px;
-  font-size: 17px;
+  margin: 22px 0 10px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .problem-content p,
 .problem-content li {
   color: var(--text-2);
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .problem-meta-row {
@@ -2177,7 +2256,7 @@ body.workspace-resizing * {
 
 .ide-pane {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
   background: var(--bg);
 }
 
@@ -2279,22 +2358,70 @@ body.workspace-resizing * {
 
 .console-panel {
   display: grid;
-  grid-template-rows: auto auto auto minmax(70px, auto) auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   gap: 10px;
+  height: var(--console-height, 240px);
+  min-height: 0;
   padding: 12px;
-  border-top: 1px solid var(--border);
+  overflow: hidden;
 }
-.console-panel.folded { grid-template-rows: auto; }
+.console-panel.folded {
+  height: auto;
+  grid-template-rows: auto;
+}
 .console-panel.folded .console-tabs,
 .console-panel.folded .case-tabs,
 .console-panel.folded .case-input,
 .console-panel.folded .workspace-output { display: none; }
 
+.console-resizer {
+  position: relative;
+  justify-self: stretch;
+  height: 6px;
+  background: transparent;
+  border-top: 1px solid var(--border);
+  cursor: row-resize;
+  touch-action: none;
+  transition: background var(--t-fast) var(--ease);
+  z-index: 2;
+}
+.console-resizer::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--border);
+  transform: translate(-50%, -50%);
+  transition: background var(--t-fast) var(--ease);
+  content: "";
+}
+.console-resizer:hover,
+.console-resizer:focus-visible,
+.console-resizer.dragging {
+  background: var(--surface-1);
+  outline: none;
+}
+.console-resizer:hover::before,
+.console-resizer:focus-visible::before,
+.console-resizer.dragging::before { background: var(--violet); }
+
+.console-resizer.is-hidden,
+.ide-pane:has(.console-panel.folded) .console-resizer { display: none; }
+
+body.console-resizing,
+body.console-resizing * {
+  cursor: row-resize !important;
+  user-select: none !important;
+}
+
 .problem-workspace.workspace-fullscreen {
   grid-template-columns: 0 0 minmax(0, 1fr);
 }
 .problem-workspace.workspace-fullscreen .problem-left-pane { overflow: hidden; }
-.problem-workspace.workspace-fullscreen .workspace-resizer { display: none; }
+.problem-workspace.workspace-fullscreen .workspace-resizer,
+.problem-workspace.workspace-fullscreen .console-resizer { display: none; }
 
 .case-input {
   display: grid;
@@ -2321,7 +2448,7 @@ body.workspace-resizing * {
 
 .workspace-output {
   min-height: 78px;
-  max-height: 260px;
+  height: 100%;
   margin: 0;
   overflow: auto;
   padding: 12px;
@@ -2863,7 +2990,9 @@ body.workspace-resizing * {
   }
   .topic-drawer { width: 100%; }
   .problem-workspace { grid-template-columns: 1fr; }
-  .workspace-resizer { display: none; }
+  .workspace-resizer,
+  .console-resizer { display: none; }
+  .console-panel { height: auto; }
   .problem-left-pane {
     min-height: 540px;
     border-right: 0;

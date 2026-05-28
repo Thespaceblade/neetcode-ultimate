@@ -5,4 +5,5 @@ contextBridge.exposeInMainWorld("dsaCourse", {
   saveSolution: (relativePath, content) => ipcRenderer.invoke("solution:save", relativePath, content),
   runTests: (slug, language, mode) => ipcRenderer.invoke("solution:test", { slug, language, mode }),
   openPath: (relativePath) => ipcRenderer.invoke("course:openPath", relativePath),
+  copyScreenshot: () => ipcRenderer.invoke("screenshot:copy"),
 });

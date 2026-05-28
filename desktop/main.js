@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, shell } = require("electron");
+const { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeImage, shell } = require("electron");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -40,6 +40,10 @@ function createWindow() {
   });
 
   mainWindow.loadFile(courseHtml);
+
+  mainWindow.webContents.on("did-finish-load", () => {
+    mainWindow.webContents.setZoomFactor(0.8);
+  });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     openOutsideCourse(url);
@@ -97,6 +101,36 @@ function buildMenu() {
       ],
     },
     {
+      label: "Edit",
+      submenu: [
+        { role: "undo" },
+        { role: "redo" },
+        { type: "separator" },
+        { role: "cut" },
+        { role: "copy" },
+        { role: "paste" },
+        ...(process.platform === "darwin"
+          ? [
+              { role: "pasteAndMatchStyle" },
+              { role: "delete" },
+              { role: "selectAll" },
+              { type: "separator" },
+              {
+                label: "Speech",
+                submenu: [
+                  { role: "startSpeaking" },
+                  { role: "stopSpeaking" },
+                ],
+              },
+            ]
+          : [
+              { role: "delete" },
+              { type: "separator" },
+              { role: "selectAll" },
+            ]),
+      ],
+    },
+    {
       label: "View",
       submenu: [
         { role: "reload" },
@@ -142,6 +176,24 @@ function bindIpcHandlers() {
     const error = await shell.openPath(target);
     return { ok: !error, error };
   });
+
+  ipcMain.handle("screenshot:copy", async (event) => {
+    const senderWindow = BrowserWindow.fromWebContents(event.sender) || mainWindow;
+    if (!senderWindow) {
+      return { ok: false, error: "No window available to capture." };
+    }
+    try {
+      const image = await senderWindow.webContents.capturePage();
+      if (!image || image.isEmpty()) {
+        return { ok: false, error: "Captured image was empty." };
+      }
+      clipboard.writeImage(image);
+      const size = image.getSize();
+      return { ok: true, width: size.width, height: size.height };
+    } catch (error) {
+      return { ok: false, error: error && error.message ? error.message : String(error) };
+    }
+  });
 }
 
 function resolveCoursePath(relativePath) {
@@ -158,12 +210,20 @@ function resolveCoursePath(relativePath) {
   return target;
 }
 
+function pythonCommand() {
+  if (process.env.DSA_PYTHON) {
+    return process.env.DSA_PYTHON;
+  }
+  return process.platform === "win32" ? "python" : "python3";
+}
+
 function runPracticeTests(slug, language, mode = "run") {
   return new Promise((resolve) => {
     const script = language === "java" ? "practice/run_java.py" : "practice/run.py";
-    const child = spawn("python3", [script, slug, mode], {
+    const child = spawn(pythonCommand(), [script, slug, mode], {
       cwd: courseRoot,
       stdio: ["ignore", "pipe", "pipe"],
+      shell: process.platform === "win32",
     });
 
     let output = "";

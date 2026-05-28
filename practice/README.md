@@ -34,7 +34,7 @@ Design problems, such as `min-stack`, define the requested class directly.
 
 ## Coverage
 
-All ~54 problems in the course have local Python tests in `practice/test_cases.py`, each one mirroring the official LeetCode public Example 1 / 2 / 3.
+All lesson problems and all 150 roadmap problems have local Python tests. The original lesson tests live in `practice/test_cases.py`; the supplemental NeetCode 150 cases live in `practice/neetcode150_specs.py` and are imported automatically.
 
 For problems that use non-primitive inputs/outputs, the Python runner applies transforms automatically:
 
@@ -46,4 +46,4 @@ The runner prefers your own `ListNode` / `TreeNode` / `Node` class if you paste 
 
 A few problems (e.g. `insert-into-a-binary-search-tree`, `delete-node-in-a-bst`) accept multiple valid trees on the LeetCode judge. Local tests use the canonical example output noted in the LeetCode prompt — if your implementation produces a different but valid tree you can adjust the expected value in `test_cases.py`.
 
-Java support currently covers primitive-typed `solution_method` problems only (int / String / int[] / String[]). Class-design and linked-list / tree / graph problems still need dedicated Java harnesses before `python3 practice/run_java.py` can fully mirror the Python runner.
+Java support covers primitive cases plus common linked-list, tree, and interval inputs used by the local harness. Python remains the most complete runner for every NeetCode 150 problem type.

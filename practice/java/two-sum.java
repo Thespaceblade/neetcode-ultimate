@@ -1,11 +1,19 @@
-import java.util.*;
-
-/*
-LeetCode: Two Sum
-URL: https://leetcode.com/problems/two-sum/
-Lesson(s): 27. Hash Usage
-*/
-
 class Solution {
-    // Two Sum
+    public int[] twoSum(int[] nums, int target) {
+        HashMap<Integer, Integer>Map = new HashMap<>();
+        for (int i = 0; i < nums.length; i++){
+            int num = nums[i];
+            int difference = target - num;
+
+            if (Map.containsKey(difference)){
+                return new int[] {Map.get(difference), i};
+            }
+            
+            Map.put(num, i);
+
+        }
+        return new int[]{};            
+        
+        
+    }
 }

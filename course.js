@@ -589,6 +589,7 @@ const DEFAULT_STATE = {
     editorTabSize: "4",
     celebrationAnimation: true,
     workspaceLeftPercent: 45,
+    consoleHeight: 240,
   },
   calendar: null,
   streak: { dates: {} },
@@ -1386,6 +1387,12 @@ const STARTER_SIGNATURES = {
   },
 };
 
+const STARTER_TEMPLATES = { python: {}, java: {} };
+const NEETCODE_FRONTEND_SPECS = window.NEETCODE_150_SPECS || {};
+Object.assign(PROBLEM_DETAILS, NEETCODE_FRONTEND_SPECS.details || {});
+Object.assign(STARTER_TEMPLATES.python, NEETCODE_FRONTEND_SPECS.starterTemplates?.python || {});
+Object.assign(STARTER_TEMPLATES.java, NEETCODE_FRONTEND_SPECS.starterTemplates?.java || {});
+
 const els = {
   appShell: document.getElementById("appShell"),
   lessonList: document.getElementById("lessonList"),
@@ -1480,7 +1487,10 @@ const els = {
   resetWorkspaceCode: document.getElementById("resetWorkspaceCode"),
   workspaceSettings: document.getElementById("workspaceSettings"),
   workspaceFullscreen: document.getElementById("workspaceFullscreen"),
+  screenshotButton: document.getElementById("screenshotButton"),
+  screenshotToast: document.getElementById("screenshotToast"),
   workspaceResizer: document.getElementById("workspaceResizer"),
+  consoleResizer: document.getElementById("consoleResizer"),
   addSolutionTab: document.getElementById("addSolutionTab"),
   neetBotButton: document.getElementById("neetBotButton"),
   hintButton: document.getElementById("hintButton"),
@@ -1580,6 +1590,7 @@ function init() {
   buildModuleFilter();
   bindEvents();
   setupWorkspaceResizer();
+  setupConsoleResizer();
   render();
   pushView(location.hash.replace(/^#/, ""));
   updateHistoryButtons();
@@ -1667,6 +1678,9 @@ function bindEvents() {
   els.resetWorkspaceCode.addEventListener("click", resetWorkspaceCode);
   els.workspaceSettings.addEventListener("click", showEditorSettings);
   els.workspaceFullscreen.addEventListener("click", toggleWorkspaceFullscreen);
+  if (els.screenshotButton) {
+    els.screenshotButton.addEventListener("click", copyWorkspaceScreenshot);
+  }
   els.addSolutionTab.addEventListener("click", addSolutionTab);
   els.neetBotButton.addEventListener("click", showNeetBotTip);
   els.hintButton.addEventListener("click", openHintPanel);
@@ -3394,15 +3408,21 @@ function solutionTabContent(problemItem, details) {
   title.textContent = "Solution";
   const prereq = document.createElement("section");
   prereq.className = "solution-card";
-  prereq.innerHTML = "<strong>Prerequisites</strong><p>Hash Usage - Data Structures & Algorithms for Beginners</p>";
+  const prereqTopic = roadmapTopicForProblem(problemItem)?.title || details.topics[0] || "DSA";
+  const prereqItems = prerequisitesForTopic(prereqTopic).map((item) => `${item.title} - ${item.course}`).join("; ");
+  const prereqHeading = document.createElement("strong");
+  prereqHeading.textContent = "Prerequisites";
+  const prereqText = document.createElement("p");
+  prereqText.textContent = prereqItems;
+  prereq.append(prereqHeading, prereqText);
   const approach = document.createElement("section");
   approach.className = "solution-card";
   const heading = document.createElement("h2");
-  heading.textContent = "1. Hash Set";
+  heading.textContent = details.solutionTitle || `${details.topics[0] || "Problem"} approach`;
   const text = document.createElement("p");
-  text.textContent = details.target;
+  text.textContent = details.explanation || details.target;
   const complexity = document.createElement("p");
-  complexity.textContent = "Time complexity: O(n). Space complexity: O(n).";
+  complexity.textContent = details.complexity || details.target;
   approach.append(heading, text, complexity);
 
   const code = document.createElement("section");
@@ -3468,19 +3488,31 @@ async function loadWorkspaceCode(problemItem) {
 
 function codeForEditor(code, starter, problemItem, language) {
   const trimmed = code.trim();
-  const hasSolutionClass = /\bclass\s+Solution\b/.test(code);
-  const hasExpectedMethod = hasStarterMethod(code, problemItem, language);
-  if (hasSolutionClass && hasExpectedMethod) return code;
-  if (STARTER_SIGNATURES[language]?.[problemItem.slug]) return starter;
+  if (hasStarterMethod(code, problemItem, language)) return code;
+  if (hasKnownStarter(problemItem, language)) return starter;
   return `${trimmed ? `${trimmed}\n\n` : ""}${starter}`;
 }
 
+function hasKnownStarter(problemItem, language) {
+  return Boolean(
+    STARTER_TEMPLATES[language]?.[problemItem.slug]
+    || STARTER_SIGNATURES[language]?.[problemItem.slug]
+  );
+}
+
 function hasStarterMethod(code, problemItem, language) {
-  const signature = STARTER_SIGNATURES[language]?.[problemItem.slug];
-  if (!signature) return /\bclass\s+Solution\b/.test(code);
-  const pattern = language === "java" ? /\bpublic\s+[\w<>\[\], ?]+\s+(\w+)\s*\(/g : /\bdef\s+(\w+)\s*\(/g;
-  const methodNames = [...signature.matchAll(pattern)].map((match) => match[1]);
-  return methodNames.some((methodName) => new RegExp(`\\b${methodName}\\s*\\(`).test(code));
+  const starter = STARTER_SIGNATURES[language]?.[problemItem.slug] || STARTER_TEMPLATES[language]?.[problemItem.slug];
+  if (!starter) return /\bclass\s+Solution\b/.test(code);
+  const methodPattern = language === "java" ? /\bpublic\s+[\w<>\[\], ?]+\s+(\w+)\s*\(/g : /\bdef\s+(\w+)\s*\(/g;
+  const classPattern = /\bclass\s+(\w+)\b/g;
+  const methodNames = [...starter.matchAll(methodPattern)].map((match) => match[1]);
+  const classNames = [...starter.matchAll(classPattern)]
+    .map((match) => match[1])
+    .filter((name) => !["ListNode", "TreeNode", "Node", "Interval", "Solution"].includes(name));
+  return (
+    methodNames.some((methodName) => new RegExp(`\\b${methodName}\\s*\\(`).test(code))
+    || classNames.some((className) => new RegExp(`\\bclass\\s+${className}\\b`).test(code))
+  );
 }
 
 async function saveWorkspaceCode(problemItem) {
@@ -3649,6 +3681,65 @@ function toggleWorkspaceFullscreen() {
   els.workspaceFullscreen.textContent = isFull ? "Split" : "Full";
 }
 
+let screenshotToastTimer = null;
+let screenshotResetTimer = null;
+
+function showScreenshotToast(message, isError = false) {
+  const toast = els.screenshotToast;
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.toggle("is-error", Boolean(isError));
+  toast.hidden = false;
+  requestAnimationFrame(() => {
+    toast.setAttribute("data-visible", "true");
+  });
+  if (screenshotToastTimer) clearTimeout(screenshotToastTimer);
+  screenshotToastTimer = setTimeout(() => {
+    toast.removeAttribute("data-visible");
+    setTimeout(() => { toast.hidden = true; }, 200);
+  }, 1600);
+}
+
+async function copyWorkspaceScreenshot() {
+  const button = els.screenshotButton;
+  if (!button) return;
+  const api = window.dsaCourse;
+  if (!api || typeof api.copyScreenshot !== "function") {
+    showScreenshotToast("Screenshot unavailable", true);
+    return;
+  }
+
+  button.disabled = true;
+  const originalLabel = button.querySelector(".screenshot-fab-label");
+  const originalText = originalLabel ? originalLabel.textContent : "";
+  if (originalLabel) originalLabel.textContent = "Capturing…";
+
+  try {
+    const result = await api.copyScreenshot();
+    if (result && result.ok) {
+      button.classList.add("is-success");
+      if (originalLabel) originalLabel.textContent = "Copied";
+      showScreenshotToast("Screenshot copied to clipboard");
+    } else {
+      if (originalLabel) originalLabel.textContent = originalText || "Screenshot";
+      showScreenshotToast(
+        (result && result.error) ? `Copy failed: ${result.error}` : "Copy failed",
+        true,
+      );
+    }
+  } catch (error) {
+    if (originalLabel) originalLabel.textContent = originalText || "Screenshot";
+    showScreenshotToast(`Copy failed: ${error && error.message ? error.message : error}`, true);
+  } finally {
+    if (screenshotResetTimer) clearTimeout(screenshotResetTimer);
+    screenshotResetTimer = setTimeout(() => {
+      button.disabled = false;
+      button.classList.remove("is-success");
+      if (originalLabel) originalLabel.textContent = originalText || "Screenshot";
+    }, 1400);
+  }
+}
+
 const WORKSPACE_MIN_PX = 420;
 const WORKSPACE_NUDGE_PX = 24;
 
@@ -3764,6 +3855,124 @@ function clampWorkspaceLeftPercent() {
   applyWorkspaceLeftPercent(getStoredWorkspacePercent(), { persist: false });
 }
 
+const CONSOLE_MIN_PX = 96;
+const CONSOLE_DEFAULT_PX = 240;
+const CONSOLE_EDITOR_RESERVE_PX = 180;
+const CONSOLE_NUDGE_PX = 20;
+
+function getStoredConsoleHeight() {
+  const raw = Number(state.settings.consoleHeight);
+  return Number.isFinite(raw) && raw > 0 ? raw : CONSOLE_DEFAULT_PX;
+}
+
+function getConsolePanelEl() {
+  return els.consoleResizer ? els.consoleResizer.nextElementSibling : null;
+}
+
+function getMaxConsoleHeight() {
+  const panel = getConsolePanelEl();
+  if (!panel) return CONSOLE_DEFAULT_PX;
+  const idePane = panel.parentElement;
+  if (!idePane) return CONSOLE_DEFAULT_PX;
+  const paneRect = idePane.getBoundingClientRect();
+  if (paneRect.height <= 0) return CONSOLE_DEFAULT_PX;
+  return Math.max(CONSOLE_MIN_PX + 1, paneRect.height - CONSOLE_EDITOR_RESERVE_PX);
+}
+
+function applyConsoleHeight(heightPx, { persist = true } = {}) {
+  const panel = getConsolePanelEl();
+  if (!panel) return;
+  let next = Number(heightPx);
+  if (!Number.isFinite(next)) next = CONSOLE_DEFAULT_PX;
+  const max = getMaxConsoleHeight();
+  next = Math.min(Math.max(next, CONSOLE_MIN_PX), max);
+  panel.style.setProperty("--console-height", `${next}px`);
+  state.settings.consoleHeight = next;
+  if (persist) saveState();
+}
+
+function setupConsoleResizer() {
+  const resizer = els.consoleResizer;
+  const panel = getConsolePanelEl();
+  if (!resizer || !panel) return;
+
+  applyConsoleHeight(getStoredConsoleHeight(), { persist: false });
+  syncConsoleResizerVisibility();
+
+  let dragPointerId = null;
+
+  const onPointerMove = (event) => {
+    if (event.pointerId !== dragPointerId) return;
+    const idePane = panel.parentElement;
+    if (!idePane) return;
+    const paneRect = idePane.getBoundingClientRect();
+    if (paneRect.height <= 0) return;
+    const nextHeight = paneRect.bottom - event.clientY;
+    applyConsoleHeight(nextHeight, { persist: false });
+  };
+
+  const endDrag = (event) => {
+    if (dragPointerId === null) return;
+    if (event && event.pointerId !== undefined && event.pointerId !== dragPointerId) return;
+    try { resizer.releasePointerCapture(dragPointerId); } catch { /* noop */ }
+    dragPointerId = null;
+    resizer.classList.remove("dragging");
+    document.body.classList.remove("console-resizing");
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", endDrag);
+    window.removeEventListener("pointercancel", endDrag);
+    saveState();
+  };
+
+  resizer.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    if (panel.classList.contains("folded")) return;
+    const workspace = els.problemWorkspace;
+    if (workspace && workspace.classList.contains("workspace-fullscreen")) return;
+    dragPointerId = event.pointerId;
+    try { resizer.setPointerCapture(event.pointerId); } catch { /* noop */ }
+    resizer.classList.add("dragging");
+    document.body.classList.add("console-resizing");
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    event.preventDefault();
+  });
+
+  resizer.addEventListener("dblclick", () => {
+    applyConsoleHeight(CONSOLE_DEFAULT_PX);
+  });
+
+  resizer.addEventListener("keydown", (event) => {
+    if (panel.classList.contains("folded")) return;
+    let next = null;
+    if (event.key === "ArrowUp") {
+      next = getStoredConsoleHeight() + CONSOLE_NUDGE_PX;
+    } else if (event.key === "ArrowDown") {
+      next = getStoredConsoleHeight() - CONSOLE_NUDGE_PX;
+    } else if (event.key === "Home") {
+      next = CONSOLE_MIN_PX;
+    } else if (event.key === "End") {
+      next = getMaxConsoleHeight();
+    } else {
+      return;
+    }
+    event.preventDefault();
+    applyConsoleHeight(next);
+  });
+
+  window.addEventListener("resize", () => {
+    applyConsoleHeight(getStoredConsoleHeight(), { persist: false });
+  });
+}
+
+function syncConsoleResizerVisibility() {
+  const resizer = els.consoleResizer;
+  const panel = getConsolePanelEl();
+  if (!resizer || !panel) return;
+  resizer.classList.toggle("is-hidden", panel.classList.contains("folded"));
+}
+
 function addSolutionTab() {
   solutionTabCount += 1;
   const tab = document.createElement("button");
@@ -3826,6 +4035,8 @@ function toggleConsoleFold() {
   const panel = els.foldConsole.closest(".console-panel");
   const folded = panel.classList.toggle("folded");
   els.foldConsole.textContent = folded ? "Console ▼" : "Console ▲";
+  if (!folded) applyConsoleHeight(getStoredConsoleHeight(), { persist: false });
+  syncConsoleResizerVisibility();
 }
 
 function showLanguageInfo() {
@@ -4569,6 +4780,9 @@ function problemDetails(problemItem) {
     examples: details.examples || [{ input: "Use the editable test case panel on the right.", output: "Run results appear in the console." }],
     constraints: details.constraints || ["Local tests are bundled when available.", "For missing hidden tests, use the LeetCode button as a secondary check."],
     target: details.target || "Choose the clearest solution first, then improve time and space complexity.",
+    solutionTitle: details.solutionTitle || "",
+    explanation: details.explanation || "",
+    complexity: details.complexity || "",
     hints: details.hints || ["Start with the direct approach.", "Look for the data structure suggested by the lesson or topic."],
     caseLabel: details.caseLabel || "input =",
     sampleCase: details.sampleCase || "[]",
@@ -4614,6 +4828,8 @@ function workspaceSolutionPath(problemItem, language) {
 
 function starterCode(problemItem, language) {
   const title = displayProblemTitle(problemItem);
+  const template = STARTER_TEMPLATES[language]?.[problemItem.slug];
+  if (template) return template;
   const signature = STARTER_SIGNATURES[language]?.[problemItem.slug];
   if (language === "python") {
     return `class Solution:\n${signature || `    # ${title}\n    def solve(self, *args):\n        raise NotImplementedError\n`}`;
@@ -5285,5 +5501,3 @@ function mountEditors() {
 }
 
 init();
-
-

@@ -5,8 +5,8 @@
   "description": "NeetCode Ultimate desktop app for local DSA course and practice workflows.",
   "main": "desktop/main.js",
   "scripts": {
-    "start": "env -u ELECTRON_RUN_AS_NODE electron .",
-    "app": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "start": "node scripts/start-electron.js",
+    "app": "node scripts/start-electron.js",
     "solve": "python3 scripts/solve.py",
     "watch:solve": "python3 scripts/watch.py",
     "make:icon": "python3 scripts/make_app_icon.py",
@@ -14,7 +14,9 @@
     "postinstall": "npm run build:cm",
     "prepare:desktop": "node -e \"require('node:fs').writeFileSync('desktop/course-root.json', JSON.stringify({ courseRoot: process.cwd() }, null, 2) + '\\n')\"",
     "make:mac": "npm run make:icon && npm run prepare:desktop && electron-packager . \"NeetCode Ultimate\" --platform=darwin --arch=arm64 --out=dist --overwrite --asar=false --icon=desktop/neetcode-ultimate --ignore=\"^/dist($|/)\" --ignore=\"^/dist-contained($|/)\" --ignore=\"^/\\.git($|/)\" --ignore=\"^/node_modules($|/)\" --ignore=\"^/assets($|/)\" --ignore=\"^/lessons($|/)\" --ignore=\"^/practice($|/)\" --ignore=\"^/reference($|/)\" --ignore=\"^/scripts($|/)\" --ignore=\"^/source($|/)\" --ignore=\"^/course\\.(css|html|js)$\" --ignore=\"^/README\\.md$\" --ignore=\"__pycache__\" --ignore=\"\\.DS_Store$\"",
-    "make:mac:self-contained": "npm run make:icon && npm run prepare:desktop && electron-packager . \"NeetCode Ultimate Self Contained\" --platform=darwin --arch=arm64 --out=dist-contained --overwrite --asar=false --no-deref-symlinks --icon=desktop/neetcode-ultimate --ignore=\"^/dist($|/)\" --ignore=\"^/dist-contained($|/)\" --ignore=\"^/\\.git($|/)\" --ignore=\"^/node_modules($|/)\" --ignore=\"__pycache__\" --ignore=\"\\.DS_Store$\" && APP=\"dist-contained/NeetCode Ultimate Self Contained-darwin-arm64/NeetCode Ultimate Self Contained.app/Contents/Resources/app\" && python3 \"$APP/scripts/link_assets_from_source.py\" \"$APP/source\" && python3 \"$APP/scripts/create_study_files.py\""
+    "make:mac:self-contained": "npm run make:icon && npm run prepare:desktop && electron-packager . \"NeetCode Ultimate Self Contained\" --platform=darwin --arch=arm64 --out=dist-contained --overwrite --asar=false --no-deref-symlinks --icon=desktop/neetcode-ultimate --ignore=\"^/dist($|/)\" --ignore=\"^/dist-contained($|/)\" --ignore=\"^/dist-win($|/)\" --ignore=\"^/dist-contained-win($|/)\" --ignore=\"^/\\.git($|/)\" --ignore=\"^/node_modules($|/)\" --ignore=\"__pycache__\" --ignore=\"\\.DS_Store$\" && node scripts/post_pack_self_contained.js \"dist-contained/NeetCode Ultimate Self Contained-darwin-arm64/NeetCode Ultimate Self Contained.app/Contents/Resources/app\"",
+    "make:win": "npm run build:cm && npm run prepare:desktop && electron-packager . \"NeetCode Ultimate\" --platform=win32 --arch=x64 --out=dist-win --overwrite --asar=false --icon=desktop/neetcode-ultimate.png --ignore=\"^/dist($|/)\" --ignore=\"^/dist-contained($|/)\" --ignore=\"^/dist-win($|/)\" --ignore=\"^/dist-contained-win($|/)\" --ignore=\"^/\\.git($|/)\" --ignore=\"^/node_modules($|/)\" --ignore=\"^/assets($|/)\" --ignore=\"^/lessons($|/)\" --ignore=\"^/practice($|/)\" --ignore=\"^/reference($|/)\" --ignore=\"^/scripts($|/)\" --ignore=\"^/source($|/)\" --ignore=\"^/course\\.(css|html|js)$\" --ignore=\"^/README\\.md$\" --ignore=\"__pycache__\" --ignore=\"\\.DS_Store$\"",
+    "make:win:self-contained": "npm run build:cm && npm run prepare:desktop && electron-packager . \"NeetCode Ultimate Self Contained\" --platform=win32 --arch=x64 --out=dist-contained-win --overwrite --asar=false --no-deref-symlinks --icon=desktop/neetcode-ultimate.png --ignore=\"^/dist($|/)\" --ignore=\"^/dist-contained($|/)\" --ignore=\"^/dist-win($|/)\" --ignore=\"^/dist-contained-win($|/)\" --ignore=\"^/\\.git($|/)\" --ignore=\"^/node_modules($|/)\" --ignore=\"__pycache__\" --ignore=\"\\.DS_Store$\" && node scripts/post_pack_self_contained.js \"dist-contained-win/NeetCode Ultimate Self Contained-win32-x64/resources/app\""
   },
   "devDependencies": {
     "@codemirror/autocomplete": "^6.20.2",

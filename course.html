@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file: blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';">
     <title>NeetCode Ultimate</title>
+    <link rel="icon" href="desktop/neetcode-ultimate.png">
     <link rel="stylesheet" href="course.css">
   </head>
   <body>
@@ -341,6 +342,14 @@
         </section>
 
         <section id="problemWorkspace" class="problem-workspace" aria-label="Problem workspace" hidden>
+          <button id="screenshotButton" class="screenshot-fab" type="button" title="Copy screenshot to clipboard" aria-label="Copy screenshot to clipboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/>
+              <circle cx="12" cy="13" r="3.6"/>
+            </svg>
+            <span class="screenshot-fab-label">Screenshot</span>
+          </button>
+          <div id="screenshotToast" class="screenshot-toast" role="status" aria-live="polite" hidden></div>
           <section class="problem-left-pane">
             <nav class="problem-tabs" aria-label="Problem tabs">
               <button class="active" type="button" data-problem-tab="question">Question</button>
@@ -389,6 +398,7 @@
               <p id="hintText" class="hint-text"></p>
             </div>
 
+            <div id="consoleResizer" class="console-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize console" tabindex="0"></div>
             <section class="console-panel" aria-label="Console">
               <div class="console-tabs">
                 <button class="active" type="button">Test Case</button>
@@ -465,6 +475,7 @@
     </dialog>
 
     <script src="data/neetcode150.js"></script>
+    <script src="data/neetcode150_specs.js"></script>
     <script src="data/courses.js"></script>
     <script src="assets/vendor/codemirror.bundle.js"></script>
     <script src="course.js"></script>

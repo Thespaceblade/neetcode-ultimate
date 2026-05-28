@@ -32,6 +32,19 @@ class GraphNode:
         self.neighbors = neighbors if neighbors is not None else []
 
 
+class RandomNode:
+    def __init__(self, x=0, next=None, random=None):
+        self.val = int(x)
+        self.next = next
+        self.random = random
+
+
+class Interval:
+    def __init__(self, start=0, end=0):
+        self.start = start
+        self.end = end
+
+
 def list_to_linked(values, node_class=ListNode):
     if not values:
         return None
@@ -53,6 +66,17 @@ def linked_to_list(head):
 
 def lists_to_linked_array(arrays, node_class=ListNode):
     return [list_to_linked(arr, node_class) for arr in arrays]
+
+
+def list_to_linked_cycle(values, pos, node_class=ListNode):
+    if not values:
+        return None
+    nodes = [node_class(value) for value in values]
+    for i in range(len(nodes) - 1):
+        nodes[i].next = nodes[i + 1]
+    if pos is not None and pos >= 0:
+        nodes[-1].next = nodes[pos]
+    return nodes[0]
 
 
 def list_to_tree(values, node_class=TreeNode):
@@ -142,3 +166,36 @@ def graph_to_adj(node):
         else:
             out.append([])
     return out
+
+
+def list_to_random(values, node_class=RandomNode):
+    if not values:
+        return None
+    nodes = [node_class(item[0]) for item in values]
+    for i, item in enumerate(values):
+        if i + 1 < len(nodes):
+            nodes[i].next = nodes[i + 1]
+        random_index = item[1]
+        nodes[i].random = None if random_index is None else nodes[random_index]
+    return nodes[0]
+
+
+def random_to_list(head):
+    if head is None:
+        return []
+    nodes = []
+    index_by_id = {}
+    current = head
+    while current is not None:
+        index_by_id[id(current)] = len(nodes)
+        nodes.append(current)
+        current = current.next
+    out = []
+    for node in nodes:
+        random_index = None if node.random is None else index_by_id.get(id(node.random))
+        out.append([node.val, random_index])
+    return out
+
+
+def lists_to_intervals(values, interval_class=Interval):
+    return [interval_class(start, end) for start, end in values]
