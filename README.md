@@ -1,4 +1,8 @@
-# NeetCode DSA Beginners
+<h1 align="center">NeetCode Ultimate</h1>
+
+<p align="center">A local course player and practice workspace for data structures and algorithms.</p>
+
+<img src=".github/images/roadmap.jpg" width="100%" alt="NeetCode Ultimate">
 
 **Agents / Windows setup:** see [`AGENTS.md`](AGENTS.md). **Sharing the app with a friend:** see [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md).
 
