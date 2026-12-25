@@ -1,4 +1,8 @@
-<h1 align="center">NeetCode Ultimate</h1>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+  <source type="image/avif" srcset=".github/images/cover.avif">
+  <img src=".github/images/cover.webp" width="100%" alt="NeetCode Ultimate: a local course player for data structures and algorithms">
+</picture>
 
 <p align="center">A local course player and practice workspace for data structures and algorithms.</p>
 
